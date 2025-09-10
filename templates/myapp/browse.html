@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+{% load static%}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse</title>
+    <link rel="stylesheet" href="{% static "css/browse.css" %}">
+</head>
+
+<body>
+    <div class="nav">
+        <h1>Browse Skills</h1>
+        <div class="nav-items">
+            <a href="{% url "home" %}"><b>Home</b></a>
+            <a href="#"><b>About</b></a>
+            {% if user.is_authenticated %}
+            <a href="#"><button type="submit" id="profile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                        <g>
+                            <circle cx="16" cy="6.96" r="6"></circle>
+                            <path
+                                d="M30.86,26.84a15.07,15.07,0,0,0-4.11-7.47A12.47,12.47,0,0,0,25.13,18,15,15,0,0,0,16,15,15.24,15.24,0,0,0,5.24,19.37a15.07,15.07,0,0,0-4.11,7.47,3.42,3.42,0,0,0,.69,2.88A3.52,3.52,0,0,0,4.58,31H27.42a3.52,3.52,0,0,0,2.75-1.32A3.42,3.42,0,0,0,30.86,26.84Z">
+                            </path>
+                        </g>
+                    </svg></button></a>
+            {% else %}
+            <a href="{% url 'login' %}"><button type="submit"><b>Login</b></button></a>
+            {% endif %}
+        </div>
+    </div>
+    <div id="optionsModal" class="modal">
+        <div class="modal-content">
+            <ul>
+                <li>View Profile</li>
+                <li>Settings</li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log Out</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="body-content">
+        <form method="get">
+            {% csrf_token %}
+            <input type="text" placeholder="Search Skills....">
+
+            <select id="category" name="category">
+                <option value="">category</option>
+                <option value="online">Online</option>
+                <option value="offline">offline</option>
+            </select>
+            <select id="location" name="location">
+                <option value="">Location</option>
+                {% for i in place %}
+                <option value="{{i}}">{{i}}</option>
+                {% endfor %}
+            </select>
+
+            <button>Filter</button>
+        </form>
+        <div class="skills-items">
+            {% for skill in skills_list %}
+            <div class="card">
+                <h3>{{ skill.skills_title }}</h3>
+                <p><b>{{ skill.user.username }}</b></p><br>
+                <p>{{ skill.skills_description }}</p><br>
+                <p>{{ skill.skills_location }} | {{ skill.skills_mode }}</p><br>
+                <button type="submit">View Details</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% include 'myapp/footer.html' %}
+</body>
+<script>
+    const editBtn = document.getElementById('profile');
+    const modal = document.getElementById('optionsModal');
+    const modalContent = document.querySelector('.modal-content');
+
+    editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modal.style.display = 'flex';
+    });
+
+    window.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    modalContent.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+
+    document.querySelectorAll('#optionsModal li').forEach(item => {
+        item.addEventListener('click', () => {
+            if (item.innerText === 'Cancel') {
+                modal.style.display = 'none';
+            }
+        });
+    });
+</script>
+</html>

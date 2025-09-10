@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signup Page</title>
+    <link rel="stylesheet" href="{%static "css/signup.css" %}">
+</head>
+
+<body>
+    <div class="signup-container">
+        <div class="signup">
+            <h1>SwapSkill</h1>
+
+            <form id="signup-form" action="#" method="post">
+                {% csrf_token %}
+
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                <input type="text" name="fullname" placeholder="Full Name" required />
+                <input type="email" name="email" placeholder="Email address" required />
+                <input type="text" name="username" placeholder="Username" required />
+                <input type="password" name="password" placeholder="Password" required />
+                <button type="submit" class="btn signup-btn">Signup</button>
+            </form>
+            
+            <div class="divider">OR</div>
+
+            <div class="log">
+                <p>Have an account? <a href="{% url "login" %}">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+
+# Environment variables
+.env
+
+# Django specific
+*.log
+db.sqlite3
+*.sqlite3
+
+# Static files
+staticfiles/
+static/
+
+# VSCode settings (optional)
+.vscode/
+
+# PyCharm settings (optional)
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login page</title>
+    <link rel="stylesheet" href="{% static "css/login.css" %}">
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+        <h1>Sign in</h1>
+
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="Enter your username.." required />
+        <label for="password">Password</label>
+        <div class="pass">
+            <input type="password" name="password" id="password" placeholder="Enter your password" required />
+            <input type="checkbox" id="togglePassword">
+        </div>
+
+        <button type="submit">Log in</button>
+
+        <p style="color: rgb(62, 43, 112);">Forgotten your Password ?</p>
+
+        <div class="divider">OR</div>
+
+        <div class="signup">
+            <p>Don't Have an account ?</p>
+            <a href="{% url 'signup' %}">Sign up</a>
+        </div>
+    </form>
+</body>
+<script>
+    const toggle = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+    toggle.addEventListener("change", () => {
+        password.type = toggle.checked ? "text" : "password";
+    });
+</script>
+
+</html>

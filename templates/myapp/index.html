@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap</title>
+    <link rel="stylesheet" href="{% static "css/index.css" %}" />
+</head>
+
+<body>
+    <div class="nav">
+        <h1>SkillSwap</h1>
+        <div class="nav-items"> <a href="{% url 'browse' %}"><b>Browse</b></a> <a href="#"><b>About</b></a>
+            {% if user.is_authenticated %}
+            <a href="#"><button type="submit" id="profile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"
+                        id="profile">
+                        <g>
+                            <circle cx="16" cy="6.96" r="6"></circle>
+                            <path
+                                d="M30.86,26.84a15.07,15.07,0,0,0-4.11-7.47A12.47,12.47,0,0,0,25.13,18,15,15,0,0,0,16,15,15.24,15.24,0,0,0,5.24,19.37a15.07,15.07,0,0,0-4.11,7.47,3.42,3.42,0,0,0,.69,2.88A3.52,3.52,0,0,0,4.58,31H27.42a3.52,3.52,0,0,0,2.75-1.32A3.42,3.42,0,0,0,30.86,26.84Z">
+                            </path>
+                        </g>
+                    </svg></button></a>
+            {% else %}
+            <a href="{% url 'login' %}"><button type="submit"><b>Login</b></button></a>
+            {% endif %}
+        </div>
+    </div>
+    <div id="optionsModal" class="modal">
+        <div class="modal-content">
+            <ul>
+                <li>View Profile</li>
+                <li>Settings</li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log Out</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="body-items">
+        <div class="content">
+            <h1>Learn new skills <br> from people in <br> your community</h1>
+            <p>Connenct with people who are eager<br> to share their skills and knowledge <br> and learn from yours.</p>
+            <div class="buttons">
+                <a href="{% url 'browse' %}"><button type="submit">Find a Skill</button></a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'postskill' %}"><button type="submit">Share a Skill</button></a>
+                {% else %}
+                <a href="{% url 'login' %}"><button type="submit">Share a Skill</button></a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="image"> <img
+                src="https://cdn.dribbble.com/userupload/14940716/file/original-1c0bcc60a84660d9794fe0f182b21574.png"
+                alt="SkillSwap image"> </div>
+    </div>
+    <div class="benefits">
+        <h2>Why SkillSwap?</h2>
+        <div class="benefit-cards">
+            <div class="card">
+                <h3>🎓 Learn for Free</h3>
+                <p>Exchange skills instead of paying money.</p><br>
+                <p>No costly courses — just a fair trade of skills.</p><br>
+                <p>Access quality learning regardless of your budget.</p>
+            </div>
+            <div class="card">
+                <h3>🤝 Build Connections</h3>
+                <p>Meet like-minded learners and mentors.</p><br>
+                <p>Grow your personal and professional network.</p><br>
+                <p>Learn from real people, not just screens.</p>
+            </div>
+            <div class="card">
+                <h3>🔥 Share Your Passion</h3>
+                <p>Teach what you know and love doing.</p><br>
+                <p>Inspire others by sharing your unique skills.</p><br>
+                <p>Get recognized and valued for your talents.</p>
+            </div>
+            <div class="card">
+                <h3>🕒 Flexible & Fun</h3>
+                <p>Learn and teach at your convenience.</p><br>
+                <p>Choose when and how you want to learn.</p><br>
+                <p>No rigid timelines or fixed course lengths.</p>
+            </div>
+            <div class="card">
+                <h3>🌍 Local & Global Learning</h3>
+                <p>Connect with people nearby or across the world.</p><br>
+                <p>In-person or online — it's your choice.</p><br>
+                <p>Discover global perspectives while staying local.</p>
+            </div>
+            <div class="card">
+                <h3>🎯 Skill Up with Purpose</h3>
+                <p>Focus on learning that matters to you.</p><br>
+                <p>Only learn what you're truly interested in.</p><br>
+                <p>No filler, no fluff — just the skills you need.</p>
+            </div>
+        </div>
+    </div> {% include "myapp/footer.html" %}
+</body>
+<script>
+    const editBtn = document.getElementById('profile');
+    const modal = document.getElementById('optionsModal');
+    const modalContent = document.querySelector('.modal-content');
+
+    editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        modal.style.display = 'flex';
+    });
+
+    window.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    modalContent.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+
+    document.querySelectorAll('#optionsModal li').forEach(item => {
+        item.addEventListener('click', () => {
+            if (item.innerText === 'Cancel') {
+                modal.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+
+</html>
